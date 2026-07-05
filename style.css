@@ -1,0 +1,438 @@
+/* CSS Variables for Theme */
+:root {
+    --primary-color: #e29578; /* Soft terracotta/rose */
+    --secondary-color: #ffddd2; /* Peach cream */
+    --accent-color: #d6b160; /* Soft gold */
+    --bg-color: #fff9f6; /* Off-white warm */
+    --text-dark: #4a3b32; /* Deep warm brown for text */
+    --text-light: #8b7366;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lora', serif;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Background Canvas */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Utility Classes */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.section {
+    padding: 100px 0;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 35px rgba(226, 149, 120, 0.1);
+}
+
+.pre-title {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    line-height: 1.1;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--text-dark);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-style: italic;
+    animation: bounce 2s infinite;
+}
+
+.arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--text-light);
+    border-bottom: 2px solid var(--text-light);
+    transform: rotate(45deg);
+    margin: 5px auto 0;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+    40% { transform: translateY(-10px) translateX(-50%); }
+    60% { transform: translateY(-5px) translateX(-50%); }
+}
+
+/* Envelope Animation CSS */
+.envelope-wrapper {
+    margin: 40px auto;
+    transition: all 0.5s ease;
+}
+.css-envelope {
+    width: 250px;
+    height: 160px;
+    background: #e29578;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 5px;
+    box-shadow: 0 15px 30px rgba(226, 149, 120, 0.3);
+}
+.css-envelope .pocket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid #d48063;
+    border-right: 125px solid #d48063;
+    border-bottom: 80px solid #c8755a;
+    border-top: 80px solid transparent;
+    z-index: 3;
+    border-radius: 0 0 5px 5px;
+}
+.css-envelope .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 125px solid transparent;
+    border-right: 125px solid transparent;
+    border-top: 100px solid #e29578;
+    z-index: 4;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+}
+.css-envelope .flap.open {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+.css-envelope .letter-paper {
+    position: absolute;
+    background: #fff;
+    width: 220px;
+    height: 140px;
+    left: 15px;
+    bottom: 10px;
+    z-index: 2;
+    border-radius: 5px;
+    transition: transform 1s ease 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+}
+.css-envelope.open-anim .letter-paper {
+    transform: translateY(-80px);
+}
+
+/* Glass Card / Letter */
+.glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 60px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.card-icon {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.letter-content p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.signature {
+    margin-top: 40px;
+    font-family: var(--font-heading);
+    font-size: 1.4rem !important;
+    font-style: italic;
+    color: var(--primary-color);
+    text-align: right;
+}
+
+/* Masonry Gallery */
+.masonry-grid {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.grid-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.grid-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.placeholder-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.placeholder-img small {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    opacity: 0.8;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Surprise Section */
+.surprise-box {
+    background: #fff;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(226, 149, 120, 0.15);
+    max-width: 500px;
+    margin: 0 auto;
+    transition: opacity 0.5s ease;
+}
+
+.gift-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: wiggle 2s infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+.surprise-box h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: var(--font-body);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(226, 149, 120, 0.4);
+}
+
+.primary-btn:hover {
+    background-color: #d48063;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(226, 149, 120, 0.5);
+}
+
+.hidden-message {
+    display: none;
+    opacity: 0;
+    margin-top: 40px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 2px dashed var(--primary-color);
+    animation: fadeIn 1s forwards;
+}
+
+.hidden-message h2 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.floating-hearts {
+    font-size: 2rem;
+    margin-top: 20px;
+    letter-spacing: 15px;
+}
+
+/* Animations & Reveal */
+.fade-in-up {
+    animation: fadeInUp 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--secondary-color);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section { padding: 60px 0; min-height: auto; }
+    .hero-content { padding: 30px 20px; width: 90%; }
+    .main-title { font-size: 2.8rem; }
+    .subtitle { font-size: 1.1rem; }
+    .glass-card { padding: 30px 20px; }
+    .section-title { font-size: 1.8rem; }
+    
+    /* Optimize Gallery for Phones */
+    .masonry-grid { 
+        column-count: 2; /* 2 columns on phones */
+    }
+    
+    /* Optimize Gift Section */
+    .surprise-box { padding: 30px 20px; width: 90%; }
+    .gift-icon { font-size: 4rem; }
+    .hidden-message { padding: 25px 15px; }
+    .hidden-message h2 { font-size: 1.8rem; }
+    .floating-hearts { font-size: 1.5rem; letter-spacing: 10px; }
+}
+
+@media (max-width: 480px) {
+    .main-title { font-size: 2.2rem; }
+    .masonry-grid { 
+        column-count: 1; /* 1 column on very small phones */
+    }
+}
